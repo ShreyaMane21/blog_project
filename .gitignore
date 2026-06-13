@@ -1,0 +1,19 @@
+# Target build directory
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Log files
+*.log
+
+# IDEs and Editors settings
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.vscode/
+
+# OS specific files
+Thumbs.db
+Desktop.ini
+.DS_Store

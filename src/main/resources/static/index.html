@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevSphere - A Modern Developer Blog</title>
+  <!-- SEO & Icons -->
+  <meta name="description" content="A premium blogging application for developers. Read articles, write comments, and share developer insights.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-link" id="nav-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <span>DevSphere</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" id="nav-home" class="btn-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          
+          <!-- Auth Restricted Navs -->
+          <li class="auth-only" style="display: none;">
+            <button class="btn btn-primary" id="btn-nav-create"><i class="fa-solid fa-plus"></i> New Post</button>
+          </li>
+          
+          <!-- User Session Badge -->
+          <li id="nav-user-badge" style="display: none;">
+            <div class="user-badge">
+              <i class="fa-solid fa-user-ninja"></i>
+              <span id="user-display-name">Developer</span>
+            </div>
+          </li>
+          
+          <!-- Guest Navs -->
+          <li class="guest-only">
+            <button class="btn btn-secondary" id="btn-nav-login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</button>
+          </li>
+          <li class="guest-only">
+            <button class="btn btn-primary" id="btn-nav-register"><i class="fa-solid fa-user-plus"></i> Sign Up</button>
+          </li>
+          
+          <!-- Auth Restricted Logout -->
+          <li class="auth-only" style="display: none;">
+            <button class="btn btn-secondary" id="btn-nav-logout"><i class="fa-solid fa-power-off"></i> Logout</button>
+          </li>
+          
+          <!-- Theme Toggle -->
+          <li>
+            <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">
+              <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main>
+    <!-- Alert Banner -->
+    <div id="alert-container"></div>
+
+    <!-- Home View -->
+    <section id="view-home" class="view-container active">
+      <div class="hero">
+        <div class="hero-gradient"></div>
+        <h1>Explore developer insights and stories</h1>
+        <p>A premium platform where developers write, learn, and grow together. Share your expertise with the world.</p>
+        <div>
+          <button class="btn btn-primary btn-nav-explore" id="hero-btn-action"><i class="fa-solid fa-rocket"></i> Get Started</button>
+        </div>
+      </div>
+
+      <!-- Controls & Filters -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <h2>Featured Articles</h2>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <label for="sort-select" style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">Sort By:</label>
+          <select id="sort-select" class="form-control" style="width: auto; padding: 0.5rem 1rem;">
+            <option value="id-desc">Latest First</option>
+            <option value="id-asc">Oldest First</option>
+            <option value="title-asc">Title (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Posts List -->
+      <div id="posts-list-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Post Detail View -->
+    <section id="view-post-detail" class="view-container">
+      <div style="margin-bottom: 1.5rem;">
+        <button class="btn btn-secondary" id="btn-back-home"><i class="fa-solid fa-arrow-left"></i> Back to Articles</button>
+      </div>
+      
+      <article id="post-detail-content-area">
+        <!-- Rendered dynamically -->
+      </article>
+
+      <!-- Comments Section -->
+      <section class="comments-section">
+        <h3 class="comments-title">
+          <i class="fa-regular fa-comments"></i> 
+          Comments (<span id="comments-count">0</span>)
+        </h3>
+        
+        <!-- Add Comment Form (Visible to logged-in users) -->
+        <div id="add-comment-wrapper" style="margin-bottom: 2rem;">
+          <!-- Managed via JavaScript based on session -->
+        </div>
+
+        <div id="comments-list-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+    </section>
+
+    <!-- Create/Edit Post View -->
+    <section id="view-post-form" class="view-container">
+      <div style="margin-bottom: 1.5rem;">
+        <button class="btn btn-secondary" id="btn-form-cancel"><i class="fa-solid fa-xmark"></i> Cancel</button>
+      </div>
+      
+      <div class="post-detail-card" style="max-width: 800px; margin: 0 auto;">
+        <h2 id="form-view-title" style="margin-bottom: 1.5rem;">Create New Post</h2>
+        
+        <form id="post-editor-form">
+          <input type="hidden" id="form-post-id">
+          
+          <div class="form-group">
+            <label for="form-post-title" class="form-label">Title</label>
+            <input type="text" id="form-post-title" class="form-control" placeholder="Enter post title (min 2 characters)" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="form-post-description" class="form-label">Brief Description</label>
+            <input type="text" id="form-post-description" class="form-control" placeholder="Enter brief summary description (min 10 characters)" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="form-post-content" class="form-label">Content</label>
+            <textarea id="form-post-content" class="form-control" rows="10" placeholder="Write your post content here..." required></textarea>
+          </div>
+          
+          <div class="actions-bar" style="margin-top: 2rem;">
+            <button type="button" class="btn btn-secondary" id="btn-form-discard">Discard</button>
+            <button type="submit" class="btn btn-primary" id="btn-form-submit"><i class="fa-regular fa-paper-plane"></i> Publish Post</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Login to DevSphere</h3>
+        <button class="modal-close" id="btn-close-login"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-login">
+        <div class="form-group">
+          <label for="login-username" class="form-label">Username or Email</label>
+          <input type="text" id="login-username" class="form-control" placeholder="admin or admin@blogapp.com" required>
+        </div>
+        <div class="form-group" style="position: relative;">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+        </button>
+      </form>
+      <div class="modal-footer">
+        Don't have an account? <a href="#" id="link-switch-register">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal-overlay" id="modal-register">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Join DevSphere</h3>
+        <button class="modal-close" id="btn-close-register"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-register">
+        <div class="form-group">
+          <label for="register-name" class="form-label">Full Name</label>
+          <input type="text" id="register-name" class="form-control" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="register-username" class="form-label">Username</label>
+          <input type="text" id="register-username" class="form-control" placeholder="Choose a username (min 3 chars)" required>
+        </div>
+        <div class="form-group">
+          <label for="register-email" class="form-label">Email Address</label>
+          <input type="email" id="register-email" class="form-control" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="register-password" class="form-label">Password</label>
+          <input type="password" id="register-password" class="form-control" placeholder="Min 6 characters" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </button>
+      </form>
+      <div class="modal-footer">
+        Already have an account? <a href="#" id="link-switch-login">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 DevSphere. All rights reserved. Created with <i class="fa-solid fa-heart" style="color: var(--accent);"></i> for developers.</p>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="js/app.js"></script>
+</body>
+</html>
